@@ -42,6 +42,10 @@
             const priceWithoutLabour = (bags * 895.88).toFixed(2);
             const priceWithLabour = (bags * 888.18).toFixed(2);
 
+            // Per acre income
+            const incomePerAcreWithoutLabour = (priceWithoutLabour / acres).toFixed(2);
+            const incomePerAcreWithLabour = (priceWithLabour / acres).toFixed(2);
+
             // Weight calculations
             const bagWeightKg = 37.5;
             const totalWeightKg = (bags * bagWeightKg).toFixed(2);
@@ -53,6 +57,8 @@
                 ਪ੍ਰਤੀ ਏਕੜ ਉਪਜ: ${yieldPerAcre} ਬੋਰੇ/ਏਕੜ<br>
                 ਕੁੱਲ ਰਕਮ (ਕਰਮਚਾਰੀ ਨਹੀਂ): ₹${priceWithoutLabour}<br>
                 ਕੁੱਲ ਰਕਮ (ਕਰਮਚਾਰੀ ਦੇ ਨਾਲ): ₹${priceWithLabour}<br>
+                ਪ੍ਰਤੀ ਏਕੜ ਆਮਦਨ (ਕਰਮਚਾਰੀ ਨਹੀਂ): ₹${incomePerAcreWithoutLabour}<br>
+                ਪ੍ਰਤੀ ਏਕੜ ਆਮਦਨ (ਕਰਮਚਾਰੀ ਦੇ ਨਾਲ): ₹${incomePerAcreWithLabour}<br>
                 ਕੁੱਲ ਭਾਰ: ${totalWeightKg} ਕਿਲੋਗ੍ਰਾਮ<br>
                 ਕੁੱਲ ਮਣ: ${totalMan} ਮਣ<br>
                 ਮਣ ਪ੍ਰਤੀ ਏਕੜ: ${manPerAcre} ਮਣ/ਏਕੜ
