@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+    <meta charset="UTF-8">
+    <title>ਧਾਨ ਫਸਲ ਕੈਲਕੂਲੇਟਰ</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; background: #f2f2f2; padding: 20px; }
+        .container { background: #fff; padding: 20px; border-radius: 10px; max-width: 500px; margin: auto; box-shadow: 0 0 15px rgba(0,0,0,0.2); }
+        input { width: 100%; padding: 15px; margin: 10px 0; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; }
+        button { width: 100%; padding: 15px; background: #28a745; color: white; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; margin-top: 10px; }
+        button:hover { background: #218838; }
+        h3 { margin-top: 25px; font-size: 18px; }
+        label { font-weight: bold; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>ਧਾਨ ਫਸਲ ਕੈਲਕੂਲੇਟਰ</h2>
+        <label>ਕੁੱਲ ਭਰੇ ਹੋਏ ਬੋਰੇ:</label>
+        <input type="number" id="bags" placeholder="ਕੁੱਲ ਬੋਰੇ ਦਰਜ ਕਰੋ">
+        <label>ਕੁੱਲ ਕੱਟੇ ਹੋਏ ਏਕੜ:</label>
+        <input type="number" id="acres" placeholder="ਕੁੱਲ ਏਕੜ ਦਰਜ ਕਰੋ">
+        <button onclick="calculate()">ਗਣਨਾ ਕਰੋ</button>
+        <h3 id="result"></h3>
+    </div>
+
+    <script>
+        function calculate() {
+            const bags = parseFloat(document.getElementById('bags').value);
+            const acres = parseFloat(document.getElementById('acres').value);
+
+            if (!bags || !acres) {
+                alert("ਕਿਰਪਾ ਕਰਕੇ ਸਹੀ ਸੰਖਿਆ ਦਰਜ ਕਰੋ");
+                return;
+            }
+
+            // Yield per acre
+            const yieldPerAcre = (bags / acres).toFixed(2);
+
+            // Earnings
+            const priceWithoutLabour = (bags * 895.88).toFixed(2);
+            const priceWithLabour = (bags * 888.18).toFixed(2);
+
+            // Weight calculations
+            const bagWeightKg = 37.5;
+            const totalWeightKg = (bags * bagWeightKg).toFixed(2);
+            const totalMan = (totalWeightKg / 40).toFixed(2);
+            const manPerAcre = (totalMan / acres).toFixed(2);
+
+            // Display result
+            document.getElementById('result').innerHTML = `
+                ਪ੍ਰਤੀ ਏਕੜ ਉਪਜ: ${yieldPerAcre} ਬੋਰੇ/ਏਕੜ<br>
+                ਕੁੱਲ ਰਕਮ (ਕਰਮਚਾਰੀ ਨਹੀਂ): ₹${priceWithoutLabour}<br>
+                ਕੁੱਲ ਰਕਮ (ਕਰਮਚਾਰੀ ਦੇ ਨਾਲ): ₹${priceWithLabour}<br>
+                ਕੁੱਲ ਭਾਰ: ${totalWeightKg} ਕਿਲੋਗ੍ਰਾਮ<br>
+                ਕੁੱਲ ਮਣ: ${totalMan} ਮਣ<br>
+                ਮਣ ਪ੍ਰਤੀ ਏਕੜ: ${manPerAcre} ਮਣ/ਏਕੜ
+            `;
+        }
+    </script>
+</body>
+</html>
